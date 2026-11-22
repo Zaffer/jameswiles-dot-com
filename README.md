@@ -31,19 +31,28 @@ The build makes a smaller WebP copy of every PNG and JPEG, at most 1440 pixels w
 post loads that. It keeps whichever is smaller of lossless and quality 90, so charts stay exact
 and photos shrink to a fraction. The original stays published for link previews.
 
+## Add a research experiment
+
+Add a line to [_build/research.json](_build/research.json) with a `slug`, a `title` and the `url`
+where the experiment is hosted (its GitHub Pages address). The build makes `/research/<slug>.html`,
+which shows the experiment in a full-window frame with this site's visitor count, and lists it on
+the home page.
+
 ## How it works
 
 Every push to `main` runs [.github/workflows/site.yml](.github/workflows/site.yml), which runs
 [_build/build.mjs](_build/build.mjs) and deploys the `_site/` folder it makes to GitHub Pages.
 
 ```
-index.html           home page; the build fills in the post list and the date
+index.html           home page; the build fills in the research list, the post list and the date
 blog/*.md            posts
 _build/post.html     the page every post is poured into
+_build/research.json research experiments: slug, title, and the URL to frame
+_build/research.html the page every research experiment is framed in
 _build/build.mjs     the build: Markdown → HTML, WebP images, sitemap.xml, copies everything else
 ```
 
 Names that start with `_` or `.` are never published.
 
-Preview on this machine: `npm install` once, then `npm run preview` and open
+Preview on this machine: `bun install` once, then `bun run preview` and open
 <http://localhost:8000>.

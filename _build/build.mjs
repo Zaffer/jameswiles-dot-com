@@ -1,6 +1,7 @@
 // Builds the site into _site/.
 //   blog/*.md   → blog/*.html, poured into _build/post.html
-//   index.html  → {{posts}} and {{updated}} filled in
+//   _build/research.json → research/*.html, each framing an experiment hosted elsewhere, via _build/research.html
+//   index.html  → {{research}}, {{posts}} and {{updated}} filled in
 //   blog images → a smaller WebP copy of each PNG and JPEG, which the posts load
 //   the rest    → copied as is, except names starting with "_" or "."
 import { execFileSync } from 'node:child_process'
@@ -18,7 +19,7 @@ const DEFAULT_IMAGE_ALT = "Seven white dots on black: the acorn pattern from Con
 const MEASURE = 720 // width of the measure table in the templates
 const MAX_WIDTH = 2 * MEASURE // an image is never shown wider than the measure; twice that stays sharp on dense screens
 const PHONE = 300 // an image inside a line of text keeps its natural size only if it fits the narrowest phone
-const UNPUBLISHED = ['node_modules', 'package.json', 'package-lock.json', 'README.md']
+const UNPUBLISHED = ['node_modules', 'package.json', 'package-lock.json', 'bun.lock', 'README.md']
 
 const today = new Date().toISOString().slice(0, 10)
 const warnings = new Set()
@@ -254,15 +255,56 @@ for (const post of posts) {
   console.log(`${post.date}  ${(Buffer.byteLength(html) / 1000).toFixed(1).padStart(5)} kB  blog/${post.slug}.html`)
 }
 
+// Research experiments: each is hosted elsewhere and framed in a page of its own here, so the visit is counted.
+const research = JSON.parse(fs.readFileSync(path.join(ROOT, '_build/research.json'), 'utf8')).map(item => ({
+  ...item,
+  path: `/research/${encodeURI(item.slug)}.html`,
+}))
+// Date of the latest commit in the repo behind a GitHub Pages address (https://<owner>.github.io/<repo>/).
+async function repoDate(url) {
+  const match = /^https:\/\/([^./]+)\.github\.io\/([^/]+)/.exec(url)
+  if (!match) return null
+  const headers = process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}
+  try {
+    const res = await fetch(`https://api.github.com/repos/${match[1]}/${match[2]}/commits?per_page=1`, { headers })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return (await res.json())[0].commit.committer.date.slice(0, 10)
+  } catch (error) {
+    warnings.add(`could not get the last commit date of ${match[1]}/${match[2]}: ${error.message}`)
+    return null
+  }
+}
+
+const frame = fs.readFileSync(path.join(ROOT, '_build/research.html'), 'utf8')
+fs.mkdirSync(path.join(OUT, 'research'), { recursive: true })
+const updated = await Promise.all(research.map(item => repoDate(item.url)))
+for (const [i, item] of research.entries()) {
+  if (!/^[a-z0-9-]+$/.test(item.slug)) throw new Error(`research slug "${item.slug}" must be lowercase letters, digits and hyphens`)
+  const html = fill(frame, {
+    title: escapeHtml(item.title),
+    url: SITE + item.path,
+    src: escapeHtml(item.url),
+    updated: updated[i] ?? 'unknown',
+  })
+  fs.writeFileSync(path.join(OUT, 'research', item.slug + '.html'), html)
+  console.log(`research    ${(Buffer.byteLength(html) / 1000).toFixed(1).padStart(5)} kB  research/${item.slug}.html → ${item.url}`)
+}
+
 const rows = posts.map(
   post => `<tr valign="baseline"><td nowrap><time datetime="${post.date}">${post.date}</time>&emsp;</td><td><a href="${post.path}">${escapeHtml(post.title)}</a></td></tr>`,
 )
-const home = fill(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), { posts: rows.join('\n'), updated: today })
+const researchRows = research.map(item => `<li><a href="${item.path}">${escapeHtml(item.title)}</a></li>`)
+const home = fill(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), {
+  research: researchRows.join('\n'),
+  posts: rows.join('\n'),
+  updated: today,
+})
 fs.writeFileSync(path.join(OUT, 'index.html'), home)
 
 const urls = [
   `<url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>`,
   ...posts.map(post => `<url><loc>${SITE}${post.path}</loc><lastmod>${gitDate(post.file, 'latest') ?? post.date}</lastmod></url>`),
+  ...research.map(item => `<url><loc>${SITE}${item.path}</loc></url>`),
 ]
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),

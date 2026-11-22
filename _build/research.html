@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  The page every research experiment is framed in. build.mjs fills in the marks in double braces,
+  one page per entry in _build/research.json. The experiment itself is hosted elsewhere (GitHub
+  Pages); this page exists so the visit is counted here.
+  plain-site: no CSS, except the few lines that make the frame fill the window.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | James Wiles</title>
+<meta name="description" content="{{title}}: a research experiment by James Wiles">
+<meta name="author" content="James K. Wiles">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="{{url}}">
+<link rel="icon" href="/favicon.ico">
+
+<meta property="og:site_name" content="James Wiles">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{title}}: a research experiment by James Wiles">
+<meta property="og:url" content="{{url}}">
+
+<script data-goatcounter="https://jameswiles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<style>
+body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
+nav { padding: 4px 8px; }
+iframe { flex: 1; border: 0; }
+</style>
+</head>
+<body>
+
+<nav><small><a href="/">James Wiles</a> › <a href="/#experiments">research</a> › {{title}} ・ last updated {{updated}} ・ visitors: <span id="visitors">…</span> ・ <a href="{{src}}" target="_blank" rel="noopener">open full page ↗</a></small></nav>
+
+<iframe src="{{src}}" title="{{title}}" allow="fullscreen; clipboard-write; autoplay"></iframe>
+
+<script type="module">
+const url = `https://jameswiles.goatcounter.com/counter/${encodeURIComponent(location.pathname)}.json`
+document.getElementById('visitors').textContent = await fetch(url).then(r => r.json()).then(d => d.count, () => 'unavailable')
+</script>
+
+</body>
+</html>

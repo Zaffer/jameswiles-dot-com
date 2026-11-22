@@ -1,0 +1,7 @@
+[
+  { "slug": "binary-neural-network", "title": "binary neural network", "url": "https://zaffer.github.io/neural-network-visualisation/" },
+  { "slug": "polytope-activation-lens", "title": "polytope activation lens", "url": "https://zaffer.github.io/polytopy/" },
+  { "slug": "numerai-dataset-scanner", "title": "numerai dataset scanner", "url": "https://zaffer.github.io/numerai-visualiser/" },
+  { "slug": "convolutional-u-net", "title": "convolutional U-Net", "url": "https://zaffer.github.io/convolutional-u-net/" },
+  { "slug": "geometric-transformer", "title": "geometric transformer", "url": "https://zaffer.github.io/geometric-transformer/" }
+]
