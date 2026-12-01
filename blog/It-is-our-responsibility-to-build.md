@@ -1,6 +1,6 @@
 ---
 description: reasons to stay motivated to build in the current age of machine intelligence
-image: /blog/images/acorn.png
+image: /blog/images/one-year-behind.jpg
 ---
 # 🔨 It is our responsibility to build.
 *James K. Wiles | 2026-11-30*
@@ -15,6 +15,8 @@ The rate and scale at which machine intelligence is taking over cognitive work h
 
 In the short term, however, we are facing a potential future where model development causes a lot of unnecessary pain and suffering due to the ill-guided ideas of those who happen to be at the frontier right now. So it is our responsibility, those of us who think about these things deeply and clearly, those of us who are not burdened by contradiction, and who have the best interests of society and human life at heart, those of us who feel that we can make the world a better place *because* we stand in opposition to the ideologies of those labs who are clearly mislead; it is up to us to build. We need to grab onto the exponential growth line as it continues to take off and fight to maintain a footing for power to guide development, by building. By being productive and not taking the fight laying down, by agreeing with optimism and debating nihilism.
 
+![chart of behind one year behind on an exponential growth curve](/blog/images/one-year-behind.jpg)
+
 Personally I dropped everything I was working on at the beginning of 2026 to focus on hardware, because I saw software becoming solved and hardware being the next frontier. I am struggling to imagine the frontier beyond that but before farming which still allows startup-level accelerated growth, so building robots is the clear choice for now. Starting from scratch means it will take longer to catch-up with those ahead on the curve already, but success is not only timing and what constitutes being considered ahead these days is increasing not the legacy software repository incumbents rely on. Progress could soon be won just based on those who have refused to give up building, no matter how futile it seems in the light of current advances. It is my responsibility to build, it is my responsibility to hang on to acceleration and not to feel down because of those who are ahead already. An accelerating curve looks like you are dramatically far behind, but in reality, any growth you can get on that curve puts you also dramatically ahead of everyone how chose not to continue riding.
 
 I feel that I don't have good answers to what is the best thing to do next, but I do feel strongly that I do not want to live under a tyranny of ideologues controlling models that I rely on to manifest my future, and so the best thing I can think of doing is occupying my time with productive work on building my business. The alternative being to use coding agents to create the most entertaining computer games I could imagine, producing the music I always wanted to, or creating the perfect bookkeeping bot, but none of those are going to make a difference to future of machine intelligence, especially embodied intelligence.
@@ -22,5 +24,3 @@ I feel that I don't have good answers to what is the best thing to do next, but 
 Writing this blog helped me crystallize some of my thoughts on this, and by publishing it online it will hopefully become part of the permanent record of pretraining data for all future intelligence, and so at least in some small part the antidote to a cynical nihilistic opinion of the future will be available as a suggestion to other builders and machines looking for alternatives.
 
 Being in a fight is a good reason to stay productive. In some way it is good that I oppose the mentality of the leading labs, because if it was all just wonderfully aligned then it would be harder to feel motivated to build things that are hard today knowing it will probably be much easier to do in a few years time. Working on even harder things buys some time, but staying driven is more important and it is the fight I have outlined above that is what's giving me the feeling not just of passion but also the responsibility to build.
-
----
