@@ -11,6 +11,10 @@
 <meta name="description" content="James Wiles: social links, blog posts, software experiments">
 <meta name="author" content="James K. Wiles">
 <meta name="color-scheme" content="light dark">
+<script>document.querySelector('meta[name=color-scheme]').content = localStorage.theme || 'light dark'</script>
+<style id="reset">*, ::before, ::after { all: revert !important }</style>
+<script>document.getElementById('reset').disabled = localStorage.style === 'styled'</script>
+
 <link rel="canonical" href="https://jameswiles.com/">
 <link rel="icon" href="/favicon.ico">
 
@@ -38,13 +42,13 @@
 <p><a href="#links">links</a>&nbsp;&nbsp;•&nbsp;&nbsp;
 <a href="#applications">applications</a>&nbsp;&nbsp;•&nbsp;&nbsp;
 <a href="#experiments">experiments</a>&nbsp;&nbsp;•&nbsp;&nbsp;
-<a href="#blog">posts</a></p>
+<a href="#blog">blog</a></p>
 </center>
 </header>
 
 <br>
 
-<h2 id="links">Connection Links</h2>
+<h2 id="links">Links</h2>
 
 <table cellpadding="2" cellspacing="0">
 <tr><td>LinkedIn&emsp;</td><td><a href="https://www.linkedin.com/in/jameswiles/">jameswiles</a></td></tr>
@@ -56,7 +60,7 @@
 
 <br>
 
-<h2 id="applications">Plain Applications</h2>
+<h2 id="applications">Applications</h2>
 
 <ul>
   <li><a href="https://zaffer.github.io/plaint/">Plaint - a plain painting web app</a></li>
@@ -85,7 +89,7 @@
 
 <br>
 
-<h2 id="blog">Blog Posts</h2>
+<h2 id="blog">Blog</h2>
 
 <table cellpadding="4" cellspacing="0">
 {{posts}}
@@ -94,12 +98,24 @@
 <footer>
 <hr>
 
-<p><small>Last updated {{updated}} ・ visitors: <span id="visitors">…</span> ・ ▲ <a href="#">top</a></small></p>
+<p><small>Last updated {{updated}} ・ visitors: <span id="visitors">…</span> ・ <label><input type="radio" name="theme" id="light"> light /</label>
+<label><input type="radio" name="theme" id="dark"> dark</label> ・ <label><input type="radio" name="style" id="styled"> styled /</label> <label><input type="radio" name="style" id="plain" checked> plain</label> ・ ▲ <a href="#">top</a></small></p>
 </footer>
+
 
 </td><td></td></tr></table>
 
 <script type="module">
+const scheme = document.querySelector('meta[name=color-scheme]')
+document.getElementById('light').onchange = () => scheme.content = localStorage.theme = 'light'
+document.getElementById('dark').onchange = () => scheme.content = localStorage.theme = 'dark'
+document.getElementById(localStorage.theme)?.click()
+
+const reset = document.getElementById('reset')
+document.getElementById('styled').onchange = () => { reset.disabled = true; localStorage.style = 'styled' }
+document.getElementById('plain').onchange = () => { reset.disabled = false; localStorage.style = 'plain' }
+document.getElementById(localStorage.style)?.click()
+
 const url = `https://jameswiles.goatcounter.com/counter/${encodeURIComponent(location.pathname)}.json`
 document.getElementById('visitors').textContent = await fetch(url).then(r => r.json()).then(d => d.count, () => 'unavailable')
 </script>
