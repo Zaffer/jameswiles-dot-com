@@ -204,6 +204,7 @@ function readPost(filename) {
     slug,
     title,
     date,
+    updated: gitDate(file, 'latest') ?? date,
     description,
     content,
     image: SITE + shareAddress,
@@ -249,6 +250,7 @@ for (const post of posts) {
     imageHeight: post.imageHeight,
     imageAlt: escapeHtml(post.imageAlt),
     date: post.date,
+    updated: post.updated,
     content: post.content,
   })
   fs.writeFileSync(path.join(OUT, 'blog', post.slug + '.html'), html)
@@ -303,7 +305,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), home)
 
 const urls = [
   `<url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>`,
-  ...posts.map(post => `<url><loc>${SITE}${post.path}</loc><lastmod>${gitDate(post.file, 'latest') ?? post.date}</lastmod></url>`),
+  ...posts.map(post => `<url><loc>${SITE}${post.path}</loc><lastmod>${post.updated}</lastmod></url>`),
   ...research.map(item => `<url><loc>${SITE}${item.path}</loc></url>`),
 ]
 fs.writeFileSync(
